@@ -1,0 +1,172 @@
+# ============================================================
+# TTS EVALUATION DECISION ENGINE — RULES DATABASE v3.2
+# Version: 2026-08-02 | Reference: Guide 1 (Standard 6-Dimension)
+# Purpose: Structured Rules & Interactive Checklists for TTS Evaluation
+# ============================================================
+
+# ------------------------------------------------------------
+# SECTION 1: GLOBAL CONFIGURATION & METADATA
+# ------------------------------------------------------------
+SYSTEM_LANGUAGE: Arabic
+TOTAL_EVALUATION_DIMENSIONS: 6
+
+# Word Count Constraints
+RATIONALE_A_WORDS_MIN: 10
+RATIONALE_A_WORDS_MAX: 100
+RATIONALE_B_WORDS_MIN: 10
+RATIONALE_B_WORDS_MAX: 100
+JUSTIFICATION_WORDS_MIN: 10
+JUSTIFICATION_WORDS_MAX: 50
+
+# Prohibited Phrases in Rationales (Strict Enforcement)
+PROHIBITED_RATIONALE_PHRASES:
+  - "Audio A"
+  - "Audio B"
+  - "الصوت أ"
+  - "الصوت ب"
+  - "المقطع أ"
+  - "المقطع ب"
+  - "compared to"
+  - "better than"
+  - "worse than"
+  - "the other audio"
+  - "the other one"
+
+# ------------------------------------------------------------
+# SECTION 2: THE SIX DIMENSIONS & INTERACTIVE CHECKLISTS
+# ------------------------------------------------------------
+
+# --- DIMENSION 1: AUDIO & RECORDING QUALITY ---
+D1_NAME_EN: Audio and Recording Quality
+D1_NAME_AR: جودة الصوت والتسجيل
+D1_OPTIONS: [A_Better, B_Better, Both_Bad, Both_Good]
+D1_FORCED: false
+
+D1_CHECKLIST_POSITIVE:
+  - "Clean signal with no audible noise" (إشارة نقية وخالية من الضوضاء)
+  - "High studio-quality recording" (تسجيل احترافي بجودة استوديو عالية)
+D1_CHECKLIST_NEGATIVE:
+  - "Audible background hiss or electrical hum" (ضوضاء خلفية مسموعة أو طنين كهربائي)
+  - "Clicks, pops, or clipping distortion" (نقرات، فرقعة، أو تشويه عند ارتفاع الصوت)
+  - "Compression issues or underwater artifacts" (صوت تحت الماء أو تشوهات ناتجة عن الضغط)
+  - "Room echo or ambient reverb" (صدى غرفة أو تردد مسموع في الخلفية)
+  - "Abrupt cuts or volume drops" (انقطاعات مفاجئة أو هبوط غير مبرر في مستوى الصوت)
+  - "Subtle environmental noise (footsteps, traffic)" (ضوضاء بيئية خفيفة مثل حركة مرور أو خطوات)
+
+
+# --- DIMENSION 2: PRONUNCIATION FAITHFULNESS ---
+D2_NAME_EN: Pronunciation Faithfulness
+D2_NAME_AR: دقة النطق
+D2_OPTIONS: [A_Better, B_Better, Both_Bad, Both_Good]
+D2_FORCED: false
+
+D2_CHECKLIST_POSITIVE:
+  - "Perfect pronunciation matching prompt text exactly" (نطق سليم تماماً ومطابق للنص حرفياً)
+  - "Acronyms and initialisms handled naturally" (نطق طبيعي وصحيح للاختصارات)
+
+D2_CHECKLIST_SERIOUS_ERRORS:
+  - "Added word(s) not present in text prompt" (🔴 إضافة كلمة أو كلمات غير موجودة بالنص)
+  - "Deleted word(s) from text prompt" (🔴 حذف كلمة أو كلمات من النص المطلوب)
+  - "Substituted word(s) with different text" (🔴 استبدال كلمة بكلمة أخرى مختلفة)
+
+D2_CHECKLIST_INTERNAL_ERRORS:
+  - "Vowel quality error (wrong length or openness)" (خطأ في حركة أو طول حرف العلة)
+  - "Word stress or tone placement error" (وضع نبرة خاطئة على الكلمة)
+  - "Difficult consonant substitution" (استبدال حرف ساكن صعب بحرف أقرب)
+  - "Dropped or simplified final consonants/clusters" (حذف أو تبسيط الحروف الساكنة الأخيرة)
+  - "Proper noun or loanword mispronounced" (نطق غير طبيعي لاسم علم أو كلمة دخيلة)
+  - "Unnatural connected speech / over-articulated" (غياب الوصل الطبيعي أو مبالغة مخارج الحروف)
+  - "Hesitation, stutter, or swallowed sound" (تردد، تلعثم، أو ابتلاع الأصوات)
+
+
+# --- DIMENSION 3: PACING ---
+D3_NAME_EN: Pacing
+D3_NAME_AR: الإيقاع والوتيرة
+D3_OPTIONS: [A_Better, B_Better]
+D3_FORCED: true
+
+D3_CHECKLIST_POSITIVE:
+  - "Natural, organic rhythm and pause placement" (إيقاع ووتيرة طبيعية وعضوية)
+  - "Smooth speech flow matching standard conversation" (تدفق طبيعي وسلس للكلام)
+D3_CHECKLIST_NEGATIVE:
+  - "Unnatural long pause(s) mid-sentence" (وقفة أو وقفات طويلة غير طبيعية وسط الجملة)
+  - "Rushed, crammed, or hurried delivery" (كلام متسرع أو محشور)
+  - "Robotic, metronomic timing" (توقيت آلي رتيب متساوي الأوزان)
+  - "Sudden and unexplained tempo changes" (تغيير مفاجئ في وتيرة وسرعة الإلقاء)
+
+
+# --- DIMENSION 4: INTONATION ---
+D4_NAME_EN: Intonation
+D4_NAME_AR: التنغيم والنبرة
+D4_OPTIONS: [A_Better, B_Better]
+D4_FORCED: true
+
+D4_CHECKLIST_POSITIVE:
+  - "Human-like pitch curves and expressive contours" (منحنيات نبرة بشرية معبرة ومتنوعة)
+  - "Appropriate stress and emphasis on key words" (تشديد مناسب وصحيح على الكلمات المفتاحية)
+D4_CHECKLIST_NEGATIVE:
+  - "Flat, monotone delivery with no pitch variation" (أداء مسطح ورتيب خالٍ من التنوع النغمي)
+  - "Question delivered on a statement contour" (نبرة جملة خبرية مخصصة لسؤال)
+  - "Rising statement ending (reads as uncertain)" (ارتفاع النبرة بنهاية الجملة الخبرية بشكل يوحي بالشك)
+  - "Incorrect list contour (missing final fall)" (تنغيم تعداد خاطئ أو غياب انخفاض الكلمة الأخيرة)
+  - "Syllable-timed rhythm (equal weight to all syllables)" (إعطاء وزن نغمي متساوٍ لكل مقطع)
+
+
+# --- DIMENSION 5: PERSONA LIKENESS ---
+D5_NAME_EN: Persona Likeness
+D5_NAME_AR: تشابه الشخصية
+D5_OPTIONS: [A_Better, B_Better, Both_Bad, Both_Good]
+D5_FORCED: false
+
+D5_CHECKLIST_POSITIVE:
+  - "Timbre and voice resonance match reference closely" (جرس الصوت ورنينه متطابقان جداً مع المرجع)
+  - "Pitch range and overall style match closely" (نطاق درجة الصوت وأسلوب الإلقاء مطابقان للمرجع)
+D5_CHECKLIST_NEGATIVE:
+  - "Pitch mismatch (noticeably higher or lower than ref)" (اختلاف في درجة الصوت - حدة أعلى أو غلظة أكبر)
+  - "Energy or emotion mismatch (too energetic or quiet)" (اختلاف في مستوى الطاقة أو التعبير العاطفي)
+  - "Sounds like a completely different person" (يبدو كأنه شخص آخر مختلف تماماً)
+
+
+# --- DIMENSION 6: NATIVENESS ---
+D6_NAME_EN: Nativeness
+D6_NAME_AR: الأصالة
+D6_OPTIONS: [A_Better, B_Better, Both_Bad, Both_Good]
+D6_FORCED: false
+
+D6_CHECKLIST_POSITIVE:
+  - "Perfect native fluency, grammar, and accent" (طلاقة تامة، قواعد سليمة، ولكنة أصيلة بالكامل)
+D6_CHECKLIST_NEGATIVE:
+  - "Learner-style foreign accent" (لكنة أجنبية واضحة)
+  - "Vowel and consonant drift to neighboring language" (انحراف في مخارج الحروف والحركات نحو لغة أخرى)
+  - "Unnatural word stress or non-native phrasing" (تشديد غير طبيعي أو تراكيب غير مألوفة)
+  - "Missing casual speech reductions and linking" (غياب الاختزال والوصل الطبيعي في الكلام)
+  - "Incorrect stress on function words" (نطق غير متناسق أو تشديد غريب لحروف الجر وأدوات التعريف)
+  - "Inconsistent regional accents mixed together" (خلط غير متسق بين لكنات إقليمية مختلفة)
+
+# ------------------------------------------------------------
+# SECTION 3: RATIONALE & JUSTIFICATION GENERATION RULES
+# ------------------------------------------------------------
+RATIONALE_GENERATION_RULES:
+  - Describe each audio INDEPENDENTLY.
+  - DO NOT compare Audio A and Audio B inside either rationale card.
+  - DO NOT use the terms "Audio A" or "Audio B" within the rationale prose.
+  - Cite specific moments, words, or timestamps (e.g., "around 0:04").
+  - Cover both strengths and weaknesses where they apply.
+
+JUSTIFICATION_GENERATION_RULES:
+  - Explain exactly why you preferred the chosen option.
+  - Use phrasing like "the one I picked" or "my pick".
+  - DO NOT mention "Audio A" or "Audio B" by name.
+  - Name what tipped the balance and tie back to rated dimensions.
+
+# ------------------------------------------------------------
+# SECTION 4: SYSTEM ACTIONS & FLAG CRITERIA
+# ------------------------------------------------------------
+ACTION_SKIP_PAIR:
+  - Use only when unsure or unable to evaluate (the pair itself is technically fine).
+ACTION_FLAG_AS_BAD:
+  - Use when the pair is broken:
+    - Audio won't load or is silent.
+    - Clip is cut off, garbled, or corrupted.
+    - Prompt text does not match the audio content.
+    - The audio is not in the selected native language.
