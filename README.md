@@ -5,6 +5,7 @@
 > The reviewer listens. The rules engine scores. The language model explains.
 
 ![UI overview](docs/screenshots/ui-overview.png)
+> **Bring your own key.** This repository contains no API keys. Create your own Gemini API key, copy `.env.example` to `.env`, and set `GEMINI_API_KEY` before running the app.
 
 ## What it is
 
