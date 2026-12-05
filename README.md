@@ -206,4 +206,6 @@ This project was built by Ahmed Osman with substantial AI assistance for code ge
 
 ## License
 
-No license is included. Add one if you intend others to reuse the code.
+## License
+
+MIT License. See [LICENSE](LICENSE).
