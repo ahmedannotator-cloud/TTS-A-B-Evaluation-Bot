@@ -4,8 +4,9 @@
 
 > The reviewer listens. The rules engine scores. The language model explains.
 
+> **Bring your own key.** This repository contains no API keys. Create your own Gemini API key, copy `.env.example` to `.env`, and set `GEMINI_API_KEY` before generating reports.
+
 ![UI overview](docs/screenshots/ui-overview.png)
-> **Bring your own key.** This repository contains no API keys. Create your own Gemini API key, copy `.env.example` to `.env`, and set `GEMINI_API_KEY` before running the app.
 
 ## What it is
 
@@ -204,8 +205,6 @@ This project was built by Ahmed Osman with substantial AI assistance for code ge
 - SpeechMOS, SHEET, and UTMOSv2: open tools and models for speech quality and MOS-style prediction.
 - VERSA and ATTEST: evaluation toolkits for speech generation and related tasks.
 - General LLM-judge frameworks such as promptfoo and DeepEval, which informed the separation between deterministic scoring and generated explanation.
-
-## License
 
 ## License
 
